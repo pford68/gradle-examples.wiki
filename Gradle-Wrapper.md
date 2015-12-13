@@ -23,3 +23,6 @@ The Gradle Wrapper is now available for building your project. **Add it to your 
 ```
 
 The first time you run the wrapper for a specified version of Gradle, it downloads and caches the Gradle binaries for that version. Again, the Gradle Wrapper files are designed to be committed to source control so that anyone can build the project without having to first install and configure a specific version of Gradle.
+
+## References
+* https://spring.io/guides/gs/gradle/
