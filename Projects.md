@@ -26,3 +26,6 @@ sourceSets {
     }
 }
 ```
+
+## References
+* https://docs.gradle.org/current/userguide/java_plugin.html#N12154 (Project Layout at 23.4)
