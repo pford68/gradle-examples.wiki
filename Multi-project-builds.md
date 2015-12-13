@@ -20,3 +20,5 @@ includeFlat 'project3', 'project4'
 ```
 The includeFlat method takes directory names as an argument. These directories need to exist as siblings of the root project directory. The location of these directories are considered as child projects of the root project in the multi-project tree.
 
+## References
+* https://docs.gradle.org/current/userguide/build_lifecycle.html (58.3)
