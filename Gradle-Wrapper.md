@@ -1,4 +1,3 @@
-## Gradle Wrapper
 It is the preferred way to build with Gradle, allowing users to build with Gradle without having it installed on their systems.  The Gradle Wrapper files are designed to be committed to source control so that anyone can build the project without having to first install and configure a specific version of Gradle.  The Gradle Wrapper consists of a batch script for Windows and a shell script for OS X and Linux. These scripts perform the magic that allows you to run a Gradle build without requiring that Gradle be installed on your system. 
 
 To use Gradle Wrapper:
