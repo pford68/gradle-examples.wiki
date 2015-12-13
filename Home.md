@@ -1,25 +1,6 @@
 ## Contents
 * [Sample Gradle file](#sample-gradle-file)
 * [settings.gradle](#settings-file)
-* [Lifecycle](#lifecycle)
-* [Build files](#build-files)
-  * [Structure](#structure)
-* [Repositories](#repositories)
-  * [Repository Table](#repository-table)
-  * [Custom Repositories](#custom-repositories)
-* [Dependencies](#dependencies)
-  * [Scopes](#scopes)
-    * [Provided](#provided)
-* [Projects](#projects)
-  * [Project Layout](#project-layout)
-  * [Source Sets](#source-sets)
-* [Properties](#properties)
-* [The ``buildScript`` block](#the-buildscript-block)
-* [Gradle Wrapper (gradlew)](#gradle-wrapper)
-* [Tasks](#tasks)
-* [Plugins](#plugins)
-* [Multi-project builds](#multi-project-builds)
-
 
 ## Sample Gradle file
 
@@ -146,61 +127,6 @@ rootProject.name = 'aurora'
 include 'services', 'visualizations', 'examples', 'entanglement', 'components'
 ```
 
-## Lifecycle
-TBD
-
-## Build Files
-### Structure
-TBD
-
-
-## Repositories
-To add a repository to the build, you list in the ``repositories`` closure:
-
-```gradle
-repositories {
-   mavenCentral()
-}
-```
-
-### Repository Table
-|Repository    | Value  | Description |
-|-------------- |----------------- |-------------------|
-| Maven Central| mavenCentral() | http://repo1.maven.org/maven2 |
-| Bintray's JCenter | jCenter() | An up-to-date collection of all popular Maven and Bintray artifacts |
-| Your local repo  | mavenLocal() | Use this for using the output of one subproject in another  |
-
-
-
-### Custom repositories
-To use a different repository from those listed above, add it to the ``repositories`` closure by adding:
-
-1. The type of repo it is (e.g., ``maven`` or ``ivy``)
-1. The URL for the repo
-
-``` gradle
-repositories {
-    maven {
-        url "http://repo.mycompany.com/maven2"
-    }
-}
-```
-
-To add login credentials to such a repository:
-
-```gradle
-repository {
-   maven {
-      credentials {
-         username "myusername"
-         password "password"
-      }
-      url "http://someurl/repo"
-  }
-}
-```
-
-
 
 ## Dependencies
 ### Scopes
@@ -270,39 +196,6 @@ In either case, the properties can then be referenced by $<property name>:  e.g.
 
 ## The ``buildscript`` block
 Used to configure and to fetch 3pty dependencies needed by the build script, not by the project being compiled:  e.g., 3pty Gradle plugins.  It has a ``repositories`` block for specifying the repositories from which to fetch the plugins, and a ``dependencies`` block to add the plugins/dependencies to, say, the classpath.
-
-## Gradle Wrapper
-It is the preferred way to build with Gradle, allowing users to build with Gradle without having it installed on their systems.  The Gradle Wrapper files are designed to be committed to source control so that anyone can build the project without having to first install and configure a specific version of Gradle.  The Gradle Wrapper consists of a batch script for Windows and a shell script for OS X and Linux. These scripts perform the magic that allows you to run a Gradle build without requiring that Gradle be installed on your system. 
-
-To use Gradle Wrapper:
-
-1. Add the following block to the bottom of your build.gradle.
-
-  ```gradle
-  task wrapper(type: Wrapper) {
-      gradleVersion = '2.3'
-  }
-  ```
-1. Run ``gradle wrapper``.  
-   * After this task completes, you will notice a few new files. 
-   * The two scripts are in the root of the folder, while the wrapper jar and properties files have been added to a new gradle/wrapper folder.
-
-
-
-The Gradle Wrapper is now available for building your project. **Add it to your version control system, and everyone that clones your project can build it just the same.** It can be used in the exact same way as an installed version of Gradle. Run the wrapper script to perform the build task, for example:
-
-```
-./gradlew build
-```
-
-The first time you run the wrapper for a specified version of Gradle, it downloads and caches the Gradle binaries for that version. Again, the Gradle Wrapper files are designed to be committed to source control so that anyone can build the project without having to first install and configure a specific version of Gradle.
-
-
-## Tasks
-TBD
-
-## Plugins
-TBD
 
 
 ## References
