@@ -4,7 +4,7 @@ The ``buildScript`` block is used to configure and to fetch 3pty dependencies ne
 ## References
 * http://stackoverflow.com/questions/17773817/purpose-of-buildscript-in-gradle
 
-  > Putting [a dependencu] in the buildscript closure ensures that the dependencies are available to be used 
+  > Putting [a dependency] in the buildscript closure ensures that the dependencies are available to be used 
     within the gradle build script itself. Not the output program.
 
 * http://stackoverflow.com/questions/13923766/gradle-buildscript-dependencies
