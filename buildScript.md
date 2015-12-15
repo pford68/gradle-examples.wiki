@@ -1,4 +1,4 @@
-The ``buildScript`` block is ssed to configure and to fetch 3pty dependencies needed by the build script, not by the project being compiled:  e.g., 3pty Gradle plugins.  It has a ``repositories`` block for specifying the repositories from which to fetch the plugins, and a ``dependencies`` block to add the plugins/dependencies to, say, the classpath.
+The ``buildScript`` block is used to configure and to fetch 3pty dependencies needed by the build script, not by the project being compiled:  e.g., 3pty Gradle plugins.  It has a ``repositories`` block for specifying the repositories from which to fetch the plugins, and a ``dependencies`` block to add the plugins/dependencies to, say, the classpath.
 
 
 ## References
