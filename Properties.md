@@ -16,12 +16,12 @@ The properties can then be referenced by $<property name>:  e.g., $version.
 
 All enhanced objects in Gradle's domain model can hold extra user-defined properties. This includes, but is not limited to, projects, tasks, and source sets. Extra properties can be added, read and set via the owning object's ext property. Alternatively, an ext block can be used to add multiple properties at once.  Again, once the properties have been added, they can be read and set like predefined properties.
 
-By requiring special syntax for adding a property, Gradle can fail fast when an attempt is made to set a (predefined or extra) property but the property is misspelled or does not exist. Extra properties can be accessed from anywhere their owning object can be accessed, giving them a wider scope than local variables. Extra properties on a project are visible from its subprojects.
+Extra properties can be accessed from anywhere their owning object can be accessed, giving them a wider scope than local variables. Extra properties on a project are visible from its subprojects.
 
 
 
 ### Dynamic Properties Not Allowed
-As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe.  They were replaced with the ``ext`` namespace.  All of this is explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745):
+As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe.  They were replaced with the ``ext`` namespace.  By requiring special syntax for adding a property, Gradle can fail fast when an attempt is made to set a (predefined or extra) property but the property is misspelled or does not exist.   All of this is explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745):
 
 > Gradle domain objects are extensible in a number of ways. The most lightweight being that new properties can be added on demand. While this feature has proven to be very convenient for storing global settings and for inline custom tasks (among other things), it has also proven to be just a little too risky. With this mechanism, it is easy to create a new property on an object simply by misspelling the name of an existing property.
 
