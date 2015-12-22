@@ -14,6 +14,8 @@ ext {
 
 The properties can then be referenced by $<property name>:  e.g., $version.
 
+All enhanced objects in Gradle's domain model can hold extra user-defined properties. This includes, but is not limited to, projects, tasks, and source sets. Extra properties can be added, read and set via the owning object's ext property. Alternatively, an ext block can be used to add multiple properties at once.
+
 
 ### Dynamic Properties Not Allowed
 As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe.  They were replaced with the ``ext`` namespace.  All of this is explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745):
