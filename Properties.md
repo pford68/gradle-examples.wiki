@@ -5,6 +5,20 @@ Properties are declared in one of two ways:
 
 In either case, the properties can then be referenced by $<property name>:  e.g., $version.
 
+### Dynamic Properties Not Allowed
+As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe, as explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745)
+
+> Gradle domain objects are extensible in a number of ways. The most lightweight being that new properties can be added on demand. While this feature has proven to be very convenient for storing global settings and for inline custom tasks (among other things), it has also proven to be just a little too risky. With this mechanism, it is easy to create a new property on an object simply by misspelling the name of an existing property.
+
+> As an example, it can be all too easy to do this:
+
+>   ```gradle
+   compileJava {
+     classPath = configurations.compile
+   }
+   ```
+
+> In this case we are trying to manually set the compile classpath when we compile our Java source. However, what we are really doing is creating a new property called 'classPath' and assigning the 'compile' configuration to it. This is going to have no effect whatsoever as the property that is used to specify the compile classpath is called “'classpath'”. This can be a tricky and time consuming problem to track down.
 
 ## Properties vs. Variables
 Variables are declared with the ``def`` keyword.  They are only visible in the scope in which they are declared.  
