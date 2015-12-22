@@ -1,14 +1,15 @@
-## Properties vs. Variables
-Variables are declared with the ``def`` keyword.  They are only visible in the scope in which they are declared.  
-
-On the other hand, any **property** in a project build script is also visible to all the sub-projects. You can use properties to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
-
 Properties are declared in one of two ways:
 
 1. Using the ``def`` keyword for local properties
 1. Using ``ext``, for "extra properties."
 
 In either case, the properties can then be referenced by $<property name>:  e.g., $version.
+
+## Properties vs. Variables
+Variables are declared with the ``def`` keyword.  They are only visible in the scope in which they are declared.  
+
+On the other hand, any **property** in a project build script is also visible to all the sub-projects. You can use properties to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
+
 
 ### Dynamic Properties Not Allowed
 As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe.  They were replaced with the ``ext`` namespace.  All of this is explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745):
