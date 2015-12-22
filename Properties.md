@@ -6,7 +6,7 @@ Properties are declared in one of two ways:
 In either case, the properties can then be referenced by $<property name>:  e.g., $version.
 
 ### Dynamic Properties Not Allowed
-As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe, as explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745)
+As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they are considered unsafe.  They were replaced with the ``ext`` namespace.  All of this is explained [here](https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745):
 
 > Gradle domain objects are extensible in a number of ways. The most lightweight being that new properties can be added on demand. While this feature has proven to be very convenient for storing global settings and for inline custom tasks (among other things), it has also proven to be just a little too risky. With this mechanism, it is easy to create a new property on an object simply by misspelling the name of an existing property.
 
@@ -29,3 +29,5 @@ On the other hand, any **property** in a project build script is also visible to
 * https://docs.gradle.org/current/userguide/organizing_build_logic.html
 
   > Any method or property defined in a project build script is also visible to all the sub-projects. You can use this to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
+
+* https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745
