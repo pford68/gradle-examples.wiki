@@ -32,6 +32,7 @@ As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they a
 
 
 ## References
+* https://docs.gradle.org/current/userguide/writing_build_scripts.html
 * https://docs.gradle.org/current/userguide/organizing_build_logic.html
 
   > Any method or property defined in a project build script is also visible to all the sub-projects. You can use this to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
