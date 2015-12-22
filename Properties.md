@@ -12,4 +12,5 @@ Variables are declared with the ``def`` keyword.  They are only visible in the s
 On the other hand, any **property** in a project build script is also visible to all the sub-projects. You can use properties to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
 
 ## References
-* https://docs.gradle.org/current/userguide/organizing_build_logic.html (Properties are inherited by subprojects.)
+* https://docs.gradle.org/current/userguide/organizing_build_logic.html
+  > Any method or property defined in a project build script is also visible to all the sub-projects. You can use this to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
