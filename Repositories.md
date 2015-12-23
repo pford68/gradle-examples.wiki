@@ -32,7 +32,7 @@ repositories {
 To add login credentials to such a repository:
 
 ```gradle
-repository {
+repositories {
    maven {
       credentials {
          username "myusername"
