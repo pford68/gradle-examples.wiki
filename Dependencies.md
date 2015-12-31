@@ -1,5 +1,19 @@
-## Scopes
-### Provided
+## Configurations
+In Gradle dependencies are grouped into configurations. A configuration is simply a named set of dependencies. Configurations have a name, a number of other properties, and they can extend each other. Many Gradle plugins add pre-defined configurations to your project. These configurations function like scopes in Maven--in that they mark dependencies as only being required by tests, e.g.  Configurations involve more than that, however.
+
+### Java Plug-In Configurations
+| Name | Extends | Used By | Description |
+| ---- | ---- | ---- | ---- |
+| compile |- |compileJava |Compile time dependencies |
+| runtime |compile |- |	Runtime dependencies|
+| testCompile |	compile |compileTestJava |Additional dependencies for compiling tests.|
+| testRuntime |	runtime, testCompile | 	test |Additional dependencies for running tests only.|
+| archives |	- |	uploadArchives | 	Artifacts (e.g. jars) produced by this project.|
+| default |	runtime | 	- |	The default configuration used by a project dependency on this project. Contains the artifacts and dependencies required by this project at runtime. |
+
+
+### Provided Scope
+
 #### The WAR Plugin
 The WAR plugin provides the ``providedCompile`` scope.  This is probably the one to use.  You will need "provided" scope largely when creating WARs.  
 
@@ -20,3 +34,42 @@ sourceSets {
 ```
 
 The source set configuration makes the ``provided`` dependencies available at compile time, adding them to the compile-time classpath.
+
+## Creating New Configurations
+Why would you want to create a new configuration?  Integration tests demonstrate why.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying the build.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. Creating this new sourceSet automatically creates two new configurations:
+
+* <new config name>Compile
+* <new config name>Runtime
+
+
+### IntelliJ Issues
+IntelliJ's Gradle plugin does not download dependencies configured with them unless you use the Gradle IDEA plugin.  Not only do you have to apply the IDEA plugin to any project scope that uses the custom configuration, but you need to configure the IDEA plugin, as shown in the example below.  Otherwise, IntelliJ will not recognize that it needs to download the dependencies.
+
+```gradle
+    configurations {
+        integrationTestCompile.extendsFrom testCompile
+        integrationTestRuntime.extendsFrom testRuntime
+    }
+
+
+    dependencies {
+        compile "org.glassfish.jersey.containers:jersey-container-servlet:$jerseyVersion"
+        compile "org.glassfish.jersey.media:jersey-media-json-jackson1:$jerseyVersion"
+        integrationTestCompile "com.jayway.restassured:rest-assured:$restAssuredVersion"
+        integrationTestCompile "com.jayway.restassured:json-path:$restAssuredVersion"
+    }
+
+    
+    idea {
+        module {
+            scopes.TEST.plus += [ configurations.integrationTestCompile ]
+        }
+    }
+```
+
+
+## References
+* https://docs.gradle.org/current/userguide/dependency_management.html
+* https://docs.gradle.org/current/userguide/java_plugin.html#tab:configurations
+* https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.idea.model.IdeaModule.html (Enabling IDEA support for custom configurations)  
+* https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
