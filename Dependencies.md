@@ -76,20 +76,8 @@ Even then, however, your IDE may not understand the custom configuration, as exp
 Even after creating a new custom configuration correctly, IntelliJ may not understand the new configuration and download dependencies in that scope when needed.  In the classes using those dependencies, moreover, IntelliJ may indicate that the dependencies cannot be found.  The solution is to use the Gradle IDEA Plugin and configure it to add the new configuration to an existing classpath.
 
 ```gradle
-    configurations {
-        integrationTestCompile.extendsFrom testCompile
-        integrationTestRuntime.extendsFrom testRuntime
-    }
-
-
-    dependencies {
-        compile "org.glassfish.jersey.containers:jersey-container-servlet:$jerseyVersion"
-        compile "org.glassfish.jersey.media:jersey-media-json-jackson1:$jerseyVersion"
-        integrationTestCompile "com.jayway.restassured:rest-assured:$restAssuredVersion"
-        integrationTestCompile "com.jayway.restassured:json-path:$restAssuredVersion"
-    }
-
     
+    // Helping IntelliJ understand a custom integrationTestCompile configuration. 
     idea {
         module {
             scopes.TEST.plus += [ configurations.integrationTestCompile ]
