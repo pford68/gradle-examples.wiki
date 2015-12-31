@@ -93,4 +93,5 @@ Even after creating a new custom configuration correctly, IntelliJ may not under
 * https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
 
 ### Why separate integration tests from unit tests
-* http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ (See the section titled "Why integration tests should never run together with unit tests."
+* http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ 
+  * See the section titled "Why integration tests should never run together with unit tests."
