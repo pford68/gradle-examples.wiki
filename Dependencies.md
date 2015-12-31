@@ -69,6 +69,8 @@ configurations {
    integrationTestCompile.extendsFrom testCompile
 }
 ```
+Even then, however, your IDE may not understand the custom configuration, as explained below.
+
 
 ### IntelliJ Issues
 IntelliJ's Gradle plugin does not download dependencies configured with them unless you use the Gradle IDEA plugin.  Not only do you have to apply the IDEA plugin to any project scope that uses the custom configuration, but you need to configure the IDEA plugin, as shown in the example below.  Otherwise, IntelliJ will not recognize that it needs to download the dependencies.
