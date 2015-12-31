@@ -62,7 +62,13 @@ Why would you want to create a new configuration?  Integration tests demonstrate
 * \<new config name\>Compile
 * \<new config name\>Runtime
 
+These appear when you execute ``gradle properties``.  However, at this point, they will have no effect on fetching dependencies for the code in the integrationTest sourceSet.  As mentioned above, you have to execute code like the following in order for the new configuration to have effect in the dependencies block:
 
+```gradle
+configurations {
+   integrationTestCompile.extendsFrom testCompile
+}
+```
 
 ### IntelliJ Issues
 IntelliJ's Gradle plugin does not download dependencies configured with them unless you use the Gradle IDEA plugin.  Not only do you have to apply the IDEA plugin to any project scope that uses the custom configuration, but you need to configure the IDEA plugin, as shown in the example below.  Otherwise, IntelliJ will not recognize that it needs to download the dependencies.
