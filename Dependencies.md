@@ -57,7 +57,7 @@ dependencies {
 }
 ```
 
-Why would you want to create a new configuration?  Integration tests demonstrate why.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying the build.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. Creating this new sourceSet automatically creates two new configurations:
+Why would you want to create a new configuration?  Integration tests demonstrate why.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying unit tests, which should be short and quick.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. Creating this new sourceSet automatically creates two new configurations:
 
 * \<new config name\>Compile
 * \<new config name\>Runtime
@@ -91,3 +91,6 @@ Even after creating a new custom configuration correctly, IntelliJ may not under
 * https://docs.gradle.org/current/userguide/java_plugin.html#tab:configurations
 * https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.idea.model.IdeaModule.html (Enabling IDEA support for custom configurations)  
 * https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
+
+### Why separate integration tests from unit tests
+* http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ (See the section titled "Why integration tests should never run together with unit tests."
