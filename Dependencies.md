@@ -36,6 +36,16 @@ sourceSets {
 The source set configuration makes the ``provided`` dependencies available at compile time, adding them to the compile-time classpath.
 
 ## Creating New Configurations
+List the new configurations in a ``configurations`` block.
+
+```gradle
+configurations {
+   seaLife
+   allLife.extends seaLife
+   integrationTestCompile.extends testCompile
+}
+``
+
 Why would you want to create a new configuration?  Integration tests demonstrate why.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying the build.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. Creating this new sourceSet automatically creates two new configurations:
 
 * \<new config name\>Compile
