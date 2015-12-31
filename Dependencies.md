@@ -46,10 +46,22 @@ configurations {
 }
 ```
 
+You can then use it to configure dependencies:
+
+```gradle
+dependencies {
+    compile "org.glassfish.jersey.containers:jersey-container-servlet:$jerseyVersion"
+    compile "org.glassfish.jersey.media:jersey-media-json-jackson1:$jerseyVersion"
+    integrationTestCompile "com.jayway.restassured:rest-assured:$restAssuredVersion"
+    integrationTestCompile "com.jayway.restassured:json-path:$restAssuredVersion"
+}
+```
+
 Why would you want to create a new configuration?  Integration tests demonstrate why.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying the build.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. Creating this new sourceSet automatically creates two new configurations:
 
 * \<new config name\>Compile
 * \<new config name\>Runtime
+
 
 
 ### IntelliJ Issues
