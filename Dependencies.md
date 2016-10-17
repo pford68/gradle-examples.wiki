@@ -11,6 +11,13 @@ In Gradle dependencies are grouped into configurations. A configuration is simpl
 | archives |	- |	uploadArchives | 	Artifacts (e.g. jars) produced by this project.|
 | default |	runtime | 	- |	The default configuration used by a project dependency on this project. Contains the artifacts and dependencies required by this project at runtime. |
 
+#### Compile Vs. Runtime
+What's the difference?  In the most common case, the artifacts needed at compile time are a subset of those needed at runtime. For example, let's say that a program called "app" uses library foo, and library foo internally uses library bar. Then only foo is needed to compile app, but both foo and bar are needed to run it. This is why by default, everything that you put on Gradle's compile configuration is also visible on its runtime configuration, but the opposite isn't true.
+
+Runtime configuration [extends compile configuration](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_plugin_and_dependency_management). It means, that any dependency added to compile configuration is [available in runtime configuration](https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.Configuration.html#org.gradle.api.artifacts.Configuration:extendsFrom).
+
+``compile 'oauth.signpost:signpost-core:1.2.1.2'`` will be enough to get this artifact in both, runtime and compile.
+
 
 ### Provided Scope
 
@@ -91,6 +98,7 @@ Even after creating a new custom configuration correctly, IntelliJ may not under
 * https://docs.gradle.org/current/userguide/java_plugin.html#tab:configurations
 * https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.idea.model.IdeaModule.html (Enabling IDEA support for custom configurations)  
 * https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
+* http://stackoverflow.com/questions/16700939/difference-between-compile-and-runtime-configurations-in-gradle
 
 ### Why separate integration tests from unit tests
 * http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ 
