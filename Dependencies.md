@@ -1,3 +1,13 @@
+## Contents
+* [Configurations](#configurations)
+  * [Java Plug-In Configurations](#java-plug-in-configurations)
+  * [Compile vs. Runtime](#compile-vs-runtime)
+  * [Provided Scope](#provided-scope)
+     * [WAR Plugin](#war-plugin)
+  * [Compile vs. Runtime](#compile-vs-runtime)
+* [Configurations](#configurations)
+* [ZIPs As Dependencies](#zips-as-dependencies)
+
 ## Configurations
 In Gradle dependencies are grouped into configurations. A configuration is simply a named set of dependencies. Configurations have a name, a number of other properties, and they can extend each other. Many Gradle plugins add pre-defined configurations to your project. These configurations function like scopes in Maven--in that they mark dependencies as only being required by tests, e.g.  Configurations involve more than that, however.
 
@@ -42,7 +52,8 @@ sourceSets {
 
 The source set configuration makes the ``provided`` dependencies available at compile time, adding them to the compile-time classpath.
 
-## Creating New Configurations
+## Configurations
+### Creating New Configurations
 List the new configurations in a ``configurations`` block.
 
 ```gradle
