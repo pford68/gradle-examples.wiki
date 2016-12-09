@@ -92,6 +92,61 @@ Even after creating a new custom configuration correctly, IntelliJ may not under
     }
 ```
 
+## ZIPs As Dependencies
+Yes, you can do this by faking an Ivy repository, treating the source of the download as though it were an Ivy repository:
+
+```gradle
+repositories {
+    mavenCentral()
+
+    ivy {
+        url 'https://artifacts.elastic.co/downloads/'
+        layout 'pattern', {
+            artifact '/[organisation]/[module]-[revision].[ext]'
+        }
+    }
+}
+
+```
+
+Then you can do something like this in the dependencies block:
+
+```gradle
+configurations {
+    install
+}
+
+dependencies {
+    compile group: 'commons-collections', name: 'commons-collections', version: '3.2'
+    testCompile group: 'junit', name: 'junit', version: '4.+'
+    compile group: 'org.elasticsearch', name: 'elasticsearch', version: '1.7.2'
+    ...
+    install group: 'kibana', name: 'kibana', version: "$elasticVersion-linux-x86_64", ext: 'tar.gz' 
+    install group: 'elasticsearch', name: 'elasticsearch', version: "$elasticVersion", ext: 'zip'
+    install group: 'logstash', name: 'logstash', version: "$elasticVersion", ext: 'zip'
+}
+
+```
+
+Then a simple task can deploy the ZIPs/TARs:
+
+```gradle
+task install(type: Copy){
+  onlyIf { outputDir != '' }
+  into (outputDir) 
+  from project.configurations.install.collect {File f->
+  	if (f.name.contains('.tar')){
+  	  tarTree(f)
+  	} else {
+  	  zipTree(f)
+  	}
+  }
+  doLast {
+     println 'Install finished...'
+     report.execute()
+  }
+}
+```
 
 ## References
 * https://docs.gradle.org/current/userguide/dependency_management.html
@@ -99,6 +154,7 @@ Even after creating a new custom configuration correctly, IntelliJ may not under
 * https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.idea.model.IdeaModule.html (Enabling IDEA support for custom configurations)  
 * https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
 * http://stackoverflow.com/questions/16700939/difference-between-compile-and-runtime-configurations-in-gradle
+* [Downloading ZIPs and TARs as Dependencies](http://stackoverflow.com/questions/23023069/gradle-download-and-unzip-file-from-url)
 
 ### Why separate integration tests from unit tests
 * http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ 
