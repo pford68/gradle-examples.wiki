@@ -5,7 +5,7 @@
   * [Provided Scope](#provided-scope)
      * [WAR Plugin](#war-plugin)
   * [Compile vs. Runtime](#compile-vs-runtime)
-* [Configurations](#configurations)
+* [Creating New Configurations](#creating-new-configurations)
 * [ZIPs As Dependencies](#zips-as-dependencies)
 
 ## Configurations
@@ -52,8 +52,7 @@ sourceSets {
 
 The source set configuration makes the ``provided`` dependencies available at compile time, adding them to the compile-time classpath.
 
-## Configurations
-### Creating New Configurations
+## Creating New Configurations
 List the new configurations in a ``configurations`` block.
 
 ```gradle
