@@ -2,7 +2,7 @@
 * [Description](#description)
 * [Legacy DSL](#apply-plugin)
 * [Plugin DSL](#plugin-dsl)
-* [Custom Plugins](#writing-custom-plugins)
+* [Custom Plugins](#writing-plugins)
 * [Unit Testing](#unit-testing)
 
 Applying a plugin to a project allows the plugin to extend the project's capabilities. It can do things such as:
