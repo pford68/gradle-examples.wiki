@@ -73,6 +73,10 @@ greeting {
 }
 ```
 
+The name of the closure block in the build script (greeting) needs to match the extension object name. (In the example above the extension name is "greeting.") Then, when the closure is executed, the fields on the extension object will be mapped to the variables within the closure based on the standard Groovy closure delegate feature.
+
+
+
 ## References
 * https://docs.gradle.org/current/userguide/plugins.html
 * https://docs.gradle.org/current/userguide/custom_plugins.html
