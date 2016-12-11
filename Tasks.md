@@ -25,6 +25,8 @@ task deploy(type:Copy){
 }
 ```
 
+The ``doFirst`` block puts the print statement in the execution phase.
+
 ## Custom Tasks
 
 ```gradle
