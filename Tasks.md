@@ -1,5 +1,31 @@
 ## Configuration vs. Execution
-TBD
+Within a Gradle file you have can configuration blocks (dependencies, allprojects, task configurations, plugin configurations, etc.), and you can have task and functions.  Any statement (say, a log statement like `println`) inside the former will always be executed, because it is part of the configuration of the task/plugin/etc. at that point.  Anything inside a task or function will only be executed when the task is invoked.
+
+Therefore, doing something like this will yield surprising results:
+```gradle
+task deploy(type:Copy){
+   println 'Inside the deploy task...'
+   into('some/place'){
+      from('some/other/place')
+   }
+}
+```
+
+While this looks like the declaration of a new task, it is actually the configuration of a task that extends Copy.  So the print statement will be executed whenever the gradle build is run, whether the task is used or not.
+
+One way to fix this would be to use `doFirst` or `doLast`:
+```gradle
+task deploy(type:Copy){
+   doFirst {
+      println 'Inside the deploy task...'
+   }
+   into('some/place'){
+      from('some/other/place')
+   }
+}
+```
+
+```
 
 ## Custom Tasks
 
