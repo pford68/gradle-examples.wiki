@@ -5,6 +5,7 @@
 * [Custom Plugins](#writing-plugins)
 * [Unit Testing](#unit-testing)
 
+## Description
 Applying a plugin to a project allows the plugin to extend the project's capabilities. It can do things such as:
 
 * Extend the Gradle model (e.g. add new DSL elements that can be configured)
