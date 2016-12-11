@@ -1,3 +1,10 @@
+## Contents
+* [Description](#description)
+* [Legacy DSL](#apply-plugin)
+* [Plugin DSL](#plugin-dsl)
+* [Custom Plugins](#writing-custom-plugins)
+* [Unit Testing](#unit-testing)
+
 Applying a plugin to a project allows the plugin to extend the project's capabilities. It can do things such as:
 
 * Extend the Gradle model (e.g. add new DSL elements that can be configured)
