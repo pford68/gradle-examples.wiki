@@ -27,5 +27,13 @@ sourceSets {
 }
 ```
 
+## Importing Other Gradle Files
+Of course, you can use another gradle file as a plugin:
+
+```gradle
+apply from:  '<path>'
+```
+
+Paths are relative to the project directory.
 ## References
 * https://docs.gradle.org/current/userguide/java_plugin.html#N12154 (Project Layout at 23.4)
