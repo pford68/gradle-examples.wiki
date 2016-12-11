@@ -29,6 +29,7 @@ The ``doFirst`` block puts the print statement in the execution phase.
 
 ## Custom Tasks
 
+Again, this code creates a new Copy task, and is **configuring** that task:
 ```gradle
 task deploy(type:Copy){
    into('some/place'){
