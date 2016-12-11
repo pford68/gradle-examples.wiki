@@ -1,6 +1,6 @@
 ## Contents
 * [Description](#description)
-* [Legacy DSL](#apply-plugin)
+* [Legacy DSL](#legacy-dsl)
 * [Plugin DSL](#plugin-dsl)
 * [Custom Plugins](#writing-plugins)
 * [Unit Testing](#unit-testing)
@@ -18,8 +18,11 @@ Applying plugins:
 * Allows a higher degree of modularization, enhancing comprehensibility and organization
 * Encapsulates imperative logic and allows build scripts to be as declarative as possible
 
-## ``apply plugin``
+## Legacy DSL
+``apply plugin``
+
 This is legacy.  There is a new DSL in Gradle 3.
+
 
 ## Plugin DSL
 
