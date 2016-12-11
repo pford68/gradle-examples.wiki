@@ -77,5 +77,7 @@ ext.greetingFile = "$buildDir/hello.txt"
 
 ## References
 * https://docs.gradle.org/current/userguide/custom_plugins.html#sec:working_with_files_in_custom_tasks_and_plugins
+
+### Configuration vs. Execution
 * http://stackoverflow.com/questions/23288470/gradle-always-does-println-from-any-task?noredirect=1&lq=1
-   * Configuration vs. Execution
+* http://stackoverflow.com/questions/37353281/gradle-task-executes-is-configuration-phase-but-not-in-execution-phase
