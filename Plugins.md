@@ -10,6 +10,20 @@ Applying plugins:
 * Allows a higher degree of modularization, enhancing comprehensibility and organization
 * Encapsulates imperative logic and allows build scripts to be as declarative as possible
 
+## ``apply plugin``
+This is legacy.  There is a new DSL in Gradle 3.
+
+## Plugin DSL
+
+```gradle
+plugins {
+  id '<the id>'
+} 
+
+plugins {
+    id «plugin id» version «plugin version» [apply «false»]
+}
+```
 
 ## References
 * https://docs.gradle.org/current/userguide/plugins.html
