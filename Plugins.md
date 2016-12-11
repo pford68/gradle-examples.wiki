@@ -25,5 +25,9 @@ plugins {
 }
 ```
 
+## Writing Plugins
+TBD
+
 ## References
 * https://docs.gradle.org/current/userguide/plugins.html
+* https://docs.gradle.org/current/userguide/custom_plugins.html
