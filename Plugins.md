@@ -26,6 +26,8 @@ This is legacy.  There is a new DSL in Gradle 3.
 
 ## Plugin DSL
 
+Gradle 3 DSL
+
 ```gradle
 plugins {
   id '<the id>'
