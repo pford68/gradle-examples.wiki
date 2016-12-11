@@ -25,8 +25,6 @@ task deploy(type:Copy){
 }
 ```
 
-```
-
 ## Custom Tasks
 
 ```gradle
