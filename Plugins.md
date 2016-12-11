@@ -26,7 +26,52 @@ plugins {
 ```
 
 ## Writing Plugins
-TBD
+To create a custom plugin, you need to write an implementation of Plugin. Gradle instantiates the plugin and calls The project object is passed as a parameter to the plugin's ``apply`` method.  The plugin then usea the project parameter to configure the project. 
+
+```gradle
+apply plugin: GreetingPlugin
+
+class GreetingPlugin implements Plugin<Project> {
+    void apply(Project project) {
+        project.task('hello') {
+            doLast {
+                println "Hello from the GreetingPlugin"
+            }
+        }
+    }
+}
+```
+
+### Making The Plugin Configurable
+In short, create an _extension object_.  And add it to the project parameter's list of extensions, with the Plugin's ``apply`` method.
+
+```gradle
+class GreetingPlugin implements Plugin<Project> {
+    void apply(Project project) {
+        project.extensions.create("greeting", GreetingPluginExtension)
+        project.task('hello') {
+            doLast {
+                println "${project.greeting.message} from ${project.greeting.greeter}"
+            }
+        }
+    }
+}
+
+class GreetingPluginExtension {
+    String message
+    String greeter
+}
+```
+
+Using the plugin:
+```gradle
+apply plugin: GreetingPlugin
+
+greeting {
+    message = 'Hi'
+    greeter = 'Gradle'
+}
+```
 
 ## References
 * https://docs.gradle.org/current/userguide/plugins.html
