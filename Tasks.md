@@ -37,6 +37,7 @@ task deploy(type:Copy){
 }
 ```
 
+This piece of code will be evaluated while the task is being run. << is exactly the same as invoking `doLast` method on Task's object. You can add many actions.
 ```gradle
 task hello << {
    println 'Hello!!!'
