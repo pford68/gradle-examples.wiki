@@ -3,11 +3,11 @@
 ## Writing to Files
 
 ## XML
-### Reading From Strings
+### Reading XML From Strings
 
-### Reading From Files
+### Reading XML From Files
 
-### Writing to Strings
+### Writing XML to Strings
 
-### Writing to Files
+### Writing XML to Files
 
