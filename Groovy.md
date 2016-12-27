@@ -73,7 +73,9 @@ assert authorResult.text() == 'Manuel De Cervantes'
 Use the `parse()` method of either `XmlParser` or `XmlSlurper`.  The `parse` method takes a String for the file path as input.
 
 ```groovy
-
+def parser = new XmlParser()
+def response = parser.parse(file)
+println(response.webApplication.last()["@context-root"])
 ```
 
 ### Writing XML
