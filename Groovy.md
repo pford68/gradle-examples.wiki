@@ -3,7 +3,7 @@
 ## Default Imports
 The following packages are automatically imported by Groovy, so you don't have to import them:
 
-```
+```groovy
 import java.lang.*
 import java.util.*
 import java.io.*
@@ -17,9 +17,25 @@ import java.math.BigDecimal
 ## Writing to Files
 
 ## XML
-For reading XML, use either `groovy.util.XmlParser` or `groovy.util.XmlSlurper`.
+For reading XML, use either `groovy.util.XmlParser` or `groovy.util.XmlSlurper`.  Both have the same approach to parsing xml. Both come with overloaded `parse()` methods plus some special methods such as `parseText()`, `parseFile()` and others.
 
-### Reading XML From Strings
+### Traversing XML
+The most common way of querying XML in Groovy is using `GPath`  
+
+GPath is a path expression language, similar to XPath, integrated into Groovy which allows parts of nested structured data to be identified.   Again, it is similar to XPath expressions, but you can use it with POJO classes as well as XML. As an example, you can specify a path to an object or element of interest:
+
+`a.b.c` → for XML, yields all the <c> elements inside <b> inside <a>
+
+`a.b.c` → all POJOs, yields the <c> properties for all the <b> properties of <a> (sort of like a.getB().getC() in JavaBeans)
+
+For XML, you can also specify attributes, e.g.:
+* `a["@href"]` → the href attribute of all the a elements
+* `a.'@href'` → an alternative way of expressing this
+* `a.@href` → an alternative way of expressing this when using `XmlSlurper`
+
+### Reading XML
+#### Reading XML From Strings
+Use `parseText()` of either `XmlParser` or `XmlSlurper`:
 
 ```groovy
 def String books = '''
@@ -53,7 +69,12 @@ def authorResult = response.value.books.book[0].author
 assert authorResult.text() == 'Manuel De Cervantes'
 ```
 
-### Reading XML From Files
+#### Reading XML From Files
+
+### Writing XML
+The most commonly used approach for creating XML with Groovy is to use a builder, i.e. one of:
+* groovy.xml.MarkupBuilder
+* groovy.xml.StreamingMarkupBuilder
 
 ### Writing XML to Strings
 
