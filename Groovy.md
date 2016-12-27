@@ -1,8 +1,24 @@
 # Enough Groovy to be dangerous
 
+## Default Imports
+The following packages are automatically imported by Groovy, so you don't have to import them:
+
+```
+import java.lang.*
+import java.util.*
+import java.io.*
+import java.net.*
+import groovy.lang.*
+import groovy.util.*
+import java.math.BigInteger
+import java.math.BigDecimal
+```
+
 ## Writing to Files
 
 ## XML
+For reading XML, use either `groovy.util.XmlParser` or `groovy.util.XmlSlurper`.
+
 ### Reading XML From Strings
 
 ```groovy
@@ -66,6 +82,7 @@ println records.car.first()["@name"]
 ### Writing XML to Files
 
 ## References
+* http://groovy-lang.org/structure.html
 * http://groovy-lang.org/processing-xml.html
 * http://stackoverflow.com/questions/2245641/load-modify-and-write-an-xml-document-in-groovy
 * http://stackoverflow.com/questions/7201111/really-deleting-nodes-in-xmlparser-object-groovy
