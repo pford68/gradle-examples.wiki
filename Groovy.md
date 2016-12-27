@@ -35,7 +35,7 @@ For XML, you can also specify attributes, e.g.:
 
 ### Reading XML
 #### Reading XML From Strings
-Use `parseText()` of either `XmlParser` or `XmlSlurper`:
+Use `parseText()` of either `XmlParser` or `XmlSlurper`.  `parseText()` take an XML String as input and recursively converts it to a list or map of objects.
 
 ```groovy
 def String books = '''
@@ -70,13 +70,18 @@ assert authorResult.text() == 'Manuel De Cervantes'
 ```
 
 #### Reading XML From Files
+Use the `parse()` method of either `XmlParser` or `XmlSlurper`.  The `parse` method takes a String for the file path as input.
+
+```groovy
+
+```
 
 ### Writing XML
 The most commonly used approach for creating XML with Groovy is to use a builder, i.e. one of:
 * groovy.xml.MarkupBuilder
 * groovy.xml.StreamingMarkupBuilder
 
-### Writing XML to Strings
+#### Writing XML to Strings
 
 ```groovy
 import groovy.xml.MarkupBuilder
@@ -100,7 +105,9 @@ def records = new XmlSlurper().parseText(writer.toString())
 println records.car.first()["@name"]
 ```
 
-### Writing XML to Files
+#### Writing XML to Files
+
+### Adding/Altering/Removing Nodes
 
 ## References
 * http://groovy-lang.org/structure.html
