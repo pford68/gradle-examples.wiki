@@ -112,6 +112,33 @@ println records.car.first()["@name"]
 
 ### Adding/Altering/Removing Nodes
 
+#### Adding Nodes
+* Open the file with `XmlParser.parse(filePath)`.
+* Call `appendNode()` on the response.
+   * appendNode() takes a the following parameters:
+     * A QName() object (a node)
+     * A map for the attributes.  If no attributes use `[:]`.
+     * The value (optional)
+* Print the output to a file using `XmlNodeWriter`, which takes a `PrintWriter` as input, which in turn takes a `FileWriter` as input.
+   * In the example below, we print the altered XML to another file.
+
+```groovy
+def file = '/Users/paford/local/wlp/usr/servers/laissa/server.xml'
+def out = "/Users/paford/Desktop/server.xml"
+def parser = new XmlParser()
+def response = parser.parse(file)
+response.appendNode(
+    new QName("webApplication"),
+    [id: "medius-ui",
+    location: "/users9/emra-sandbox/local/wwww/medius-ui.war",
+    "context-root": "/ui/emra"]
+ )
+
+XmlNodePrinter printer = new XmlNodePrinter(new PrintWriter(new FileWriter(out)))
+printer.preserveWhitespace = true
+printer.print(response)
+```
+
 ## References
 * http://groovy-lang.org/structure.html
 * http://groovy-lang.org/processing-xml.html
