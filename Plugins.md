@@ -3,7 +3,7 @@
 * [Legacy DSL](#legacy-dsl)
 * [Plugin DSL](#plugin-dsl)
 * [Custom Plugins](#writing-plugins)
-* [Unit Testing](#unit-testing)
+* [Testing](#testing)
 
 ## Description
 Applying a plugin to a project allows the plugin to extend the project's capabilities. It can do things such as:
@@ -89,7 +89,9 @@ greeting {
 The name of the closure block in the build script (greeting) needs to match the extension object name. (In the example above the extension name is "greeting.") Then, when the closure is executed, the fields on the extension object will be mapped to the variables within the closure based on the standard Groovy closure delegate feature.
 
 
-## Unit Testing
+## Testing
+
+### Unit Testing
 You can use the ProjectBuilder class to create Project instances to use when you test your plugin implementation.
 
 ```gradle
@@ -104,8 +106,14 @@ class GreetingPluginTest {
 }
 ```
 
+### Functional Testing
+TBD
 
 ## References
 * https://docs.gradle.org/current/userguide/plugins.html
 * https://docs.gradle.org/current/userguide/custom_plugins.html
 * https://docs.gradle.org/current/userguide/custom_plugins.html#sec:writing_tests_for_your_plugin
+
+### Testing
+* https://docs.gradle.org/current/userguide/test_kit.html
+* https://docs.gradle.org/current/userguide/test_kit.html#sub:test-kit-automatic-classpath-injection
