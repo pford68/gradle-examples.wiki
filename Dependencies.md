@@ -74,22 +74,32 @@ dependencies {
 }
 ```
 
-Why would you want to create a new configuration?  Integration tests demonstrate why.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying unit tests, which should be short and quick.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. Creating this new sourceSet automatically creates two new configurations:
+### Why would you want to create a new configuration?  
+1. To use a new source set directory, separated from other sources.
+2. To put certain dependencies in a separate bucket to use them separately.
+
+The integration tests demonstrate this first reason.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying unit tests, which should be short and quick.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. 
+
+Creating this new sourceSet automatically creates two new configurations:
 
 * \<new config name\>Compile
 * \<new config name\>Runtime
 
-These appear when you execute ``gradle properties``.  However, at this point, they will have no effect on fetching dependencies for the code in the integrationTest sourceSet.  As mentioned above, you have to execute code like the following in order for the new configuration to have effect in the dependencies block:
+These appear when you execute ``gradle properties``.  However, at this point, they will have no effect on fetching dependencies for the code in the integrationTest sourceSet.  
+
+As mentioned above, you have to execute code like the following in order for the new configuration to have effect in the dependencies block:
 
 ```gradle
 configurations {
    integrationTestCompile.extendsFrom testCompile
 }
 ```
+This configuration block says that the `integrationTestCompile` configuration includes the dependencies and sources from `testCompile`.  
+
 Even then, however, your IDE may not understand the custom configuration, as explained below.
 
 
-### IntelliJ Issues
+#### IntelliJ Issues
 Even after creating a new custom configuration correctly, IntelliJ may not understand the new configuration and download dependencies in that scope when needed.  In the classes using those dependencies, moreover, IntelliJ may indicate that the dependencies cannot be found.  The solution is to use the Gradle IDEA Plugin and configure it to add the new configuration to an existing classpath.
 
 ```gradle
