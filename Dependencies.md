@@ -72,7 +72,7 @@ dependencies {
 ```
 
 ### Why would you want to create a new configuration?  
-1. To use a new source set directory, separated from other sources.
+1. To use a new source set directory, separated from other sources, as in the case of integration tests.[2](#integration-tests)
 2. To put certain dependencies in a separate bucket to use them separately.
 
 ### Example: Integration Tests
@@ -177,7 +177,5 @@ task install(type: Copy){
 ## Notes
 1. <a name="def-configuration">https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.Configuration.html
    * A configuration can also include artifacts, but does not by default.
-
-### Why separate integration tests from unit tests
-* http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ 
+1. <a name="integration-tests"></a> http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ 
   * See the section titled "Why integration tests should never run together with unit tests."
