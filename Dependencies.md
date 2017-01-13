@@ -58,8 +58,8 @@ List the new configurations in a ``configurations`` block.
 ```gradle
 configurations {
    seaLife
-   allLife.extends seaLife
-   integrationTestCompile.extends testCompile
+   allLife.extendsFrom seaLife
+   integrationTestCompile.extendsFrom testCompile
 }
 ```
 
