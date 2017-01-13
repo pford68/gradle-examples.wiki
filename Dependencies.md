@@ -6,6 +6,7 @@
      * [WAR Plugin](#war-plugin)
   * [Compile vs. Runtime](#compile-vs-runtime)
 * [Declaring Configurations](#creating-new-configurations)
+  * [Extending Configurations](#extending-another-configuration)
 * [ZIPs As Dependencies](#zips-as-dependencies)
 
 ## Configurations
