@@ -34,8 +34,7 @@ Runtime configuration [extends compile configuration](https://docs.gradle.org/cu
 The WAR plugin provides the ``providedCompile`` scope.  You will need "provided" scope largely when creating WARs.  
 
 #### Without the WAR Plugin
-Without the WAR plugin, there is a way to get a similar effect.  In short, you have to add a configuration and a source set as described [here](https://discuss.gradle.org/t/how-do-i-best-define-dependencies-as-provided/6412).
-
+Without the WAR plugin, there is a way to get a similar effect.  In short, you have to add a configuration and a source set as described [here](https://discuss.gradle.org/t/how-do-i-best-define-dependencies-as-provided/6412).  
 
 ```gradle
 // Enabling provided scope
@@ -50,7 +49,7 @@ sourceSets {
 ```
 
 ## Declaring Configurations
-List the new configuration(s) in a ``configurations`` block.
+List the new configuration(s) in a ``configurations`` block.  One reason to declare a new configuration might be to dependencies that are not used at compile time, or for test sources used in integration tests but not unit tests.[2](#integration-tests)
 
 ```gradle
 configurations {
@@ -60,7 +59,7 @@ configurations {
 }
 ```
 
-You can then use it to configure dependencies:
+You can then use the new configurations to configure dependencies:
 
 ```gradle
 dependencies {
@@ -71,12 +70,49 @@ dependencies {
 }
 ```
 
-### Why would you want to create a new configuration?  
-1. To use a new source set directory, separated from other sources, as in the case of integration tests.[2](#integration-tests)
-2. To put certain dependencies in a separate bucket to use them separately.
+### Extending another configuration
+When one configuration `extendsForm` another, it means that all of the dependencies that are the latter will also belong to the former.  If you create an `uber` configuration and declare that `compile` extendsFrom it, then all `uber` dependencies will be on the compile-time classpath, but not vice-versa.
 
-### Example: Integration Tests
-The integration tests demonstrate this first reason.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying unit tests, which should be short and quick.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. 
+```gradle
+configurations {
+    uber
+    compile.extendsFrom uber
+}
+
+dependencies {
+    uber name: 'restConnector', version: '1.0'
+    compile 'org.codehaus.groovy:groovy-all:2.4.7'
+    testCompile group: 'junit', name: 'junit', version: '4.11'
+    testCompile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5'
+}
+```
+
+If were to run the dependencies task for that example, I would see one dependency in the `uber` configuration, but 
+two in the compile configuration:
+
+```bash
+compile - Dependencies for source set 'main'.
++--- org.codehaus.groovy:groovy-all:2.4.7
+\--- :restConnector:1.0
+
+uber
+\--- :restConnector:1.0
+```
+
+If I instead declare that the new configuration extendsFrom compile, the results are reversed:  uber then contains all uber and compile dependences, and compile does not contain uber dependencies.
+
+Hence, because `runtime` extendsFrom `compile`, runtime contains all runtime and compile dependencies.
+
+```bash
+runtime - Runtime dependencies for source set 'main'.
++--- org.codehaus.groovy:groovy-all:2.4.7
+\--- :restConnector:1.0
+```
+These are the compile dependencies (compile + uber) from the example above.  They also appear under runtime.
+
+
+### Integration Tests
+You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying unit tests, which should be short and quick.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. 
 
 Creating this new sourceSet automatically creates two new configurations:
 
