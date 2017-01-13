@@ -5,11 +5,11 @@
   * [Provided Scope](#provided-scope)
      * [WAR Plugin](#war-plugin)
   * [Compile vs. Runtime](#compile-vs-runtime)
-* [Creating New Configurations](#creating-new-configurations)
+* [Declaring Configurations](#creating-new-configurations)
 * [ZIPs As Dependencies](#zips-as-dependencies)
 
 ## Configurations
-In Gradle dependencies are grouped into configurations. A configuration is simply a named set of dependencies. Configurations have a name, a number of other properties, and they can extend each other. Many Gradle plugins add pre-defined configurations to your project. These configurations function like scopes in Maven--in that they mark dependencies as only being required by tests, e.g.  Configurations involve more than that, however.
+In Gradle dependencies are grouped into configurations. A configuration is simply a named set of dependencies[1](#def-configuration). Configurations have a name, a number of other properties, and they can extend each other. Many Gradle plugins add pre-defined configurations to your project. These configurations function like scopes in Maven--in that they mark dependencies as only being required by tests, e.g.  Configurations involve more than that, however.
 
 ### Java Plug-In Configurations
 | Name | Extends | Used By | Description |
@@ -49,8 +49,8 @@ sourceSets {
 }
 ```
 
-## Creating New Configurations
-List the new configurations in a ``configurations`` block.
+## Declaring Configurations
+List the new configuration(s) in a ``configurations`` block.
 
 ```gradle
 configurations {
@@ -173,6 +173,10 @@ task install(type: Copy){
 * https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
 * http://stackoverflow.com/questions/16700939/difference-between-compile-and-runtime-configurations-in-gradle
 * [Downloading ZIPs and TARs as Dependencies](http://stackoverflow.com/questions/23023069/gradle-download-and-unzip-file-from-url)
+
+## Notes
+1. <a name="def-configuration">https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.Configuration.html
+   * A configuration can also include artifacts, but does not by default.
 
 ### Why separate integration tests from unit tests
 * http://zeroturnaround.com/rebellabs/the-correct-way-to-use-integration-tests-in-your-build-process/ 
