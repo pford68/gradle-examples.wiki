@@ -30,12 +30,11 @@ Runtime configuration [extends compile configuration](https://docs.gradle.org/cu
 
 
 ### Provided Scope
-
 #### The WAR Plugin
-The WAR plugin provides the ``providedCompile`` scope.  This is probably the one to use.  You will need "provided" scope largely when creating WARs.  
+The WAR plugin provides the ``providedCompile`` scope.  You will need "provided" scope largely when creating WARs.  
 
 #### Without the WAR Plugin
-Without the WAR plugin, there is a way to get the ``provided`` word to work the same way in Gradle as it does in Maven--making a dependency available to a project at compile time, but **not** distributing the dependency with the project.  In short, you have to add a configuration and a source set as described [here](https://discuss.gradle.org/t/how-do-i-best-define-dependencies-as-provided/6412).
+Without the WAR plugin, there is a way to get a similar effect.  In short, you have to add a configuration and a source set as described [here](https://discuss.gradle.org/t/how-do-i-best-define-dependencies-as-provided/6412).
 
 
 ```gradle
@@ -49,8 +48,6 @@ sourceSets {
    main { compileClasspath += configurations.provided }
 }
 ```
-
-The source set configuration makes the ``provided`` dependencies available at compile time, adding them to the compile-time classpath.
 
 ## Creating New Configurations
 List the new configurations in a ``configurations`` block.
@@ -78,6 +75,7 @@ dependencies {
 1. To use a new source set directory, separated from other sources.
 2. To put certain dependencies in a separate bucket to use them separately.
 
+### Example: Integration Tests
 The integration tests demonstrate this first reason.  You want to separate integration tests from unit tests, because the former can take a long time as they grow, thus delaying unit tests, which should be short and quick.  Thus, you have to move them out of the ``test`` directory if they are there.  Thus, you have to create a new ``sourceSet`` to point to their new directory; otherwise, they will not be compiled or used by tasks. 
 
 Creating this new sourceSet automatically creates two new configurations:
