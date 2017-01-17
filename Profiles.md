@@ -7,6 +7,44 @@ Gradle does not natively support profiles.  They are easy to implement:
 However, especially in the case of plugins, Gradle is not really supposed to work that way.  Instead of creating one configuration and making decisions or setting values based on profiles, you should configure plugins that do 90% of what you need, then create separate tasks for alternatives.
 
 
+## Plugins
+Plugins should be designed so that they can be configured for, say, 80% of the cases in one extension, then for the other 20% of cases, create separate tasks with different configurations.[2](#plugins-pareto)  This does not neessarily negate the need for profiles, but a cleaner way to approach the problem is to have one base plugin configuration in your Gradle file, which you override in various tasks geared toward various environments:
+
+```gradle
+libertyDeployer {
+    trustStore = "/users/functionalUser/local/ssl-key.jks"
+    trustStorePassword = "${project.trustStorePassword}"
+    user = "****"
+    password = "${project.libertyPassword}"
+    hostName = "****"
+
+    deploy {
+        artifact = file("${libsDir}/${app}.war")
+        contextRoot = "/${app}"
+    }
+}
+task local(type: DeployTask){
+    description 'Deploys to a local server.  Edit for your environment.'
+    trustStore = "/Users/paford/local/my-ssl-key.jks"
+    hostName = "localhost"
+    httpsPort = 12443
+}
+task dev(type: DeployTask){
+    description 'Deploys to the integration server'
+    httpsPort = 12443
+}
+task productionWest(type: DeployTask){
+    description 'Deploys to production instance on the west zone'
+    httpsPort = 10443
+}
+task productionEast(type: DeployTask){
+    description 'Deploys to production instance on the east zone'
+    httpsPort = 20443
+}
+
+```
+
+
 ## Notes
 1. <a name="nested-domain-objects"></a>
    See [this article](http://mrhaki.blogspot.com/2016/02/gradle-goodness-using-nested-domain.html) and [this one](http://mrhaki.blogspot.com/2009/11/gradle-goodness-using-properties-for.html).
@@ -62,6 +100,11 @@ However, especially in the case of plugins, Gradle is not really supposed to wor
          }
      }
      ```
+
+1. <a name="plugins-pareto"></a>  https://discuss.gradle.org/t/can-multiple-extensions-be-used-to-configure-additional-instance-of-a-task/5703
+
+  > Often plugins target the 80% case where a behavior is just needed once. For the remaining 20%, users can drop down to the task level and configure another task manually. 
+
 
 ## References
 * http://mrhaki.blogspot.com/2009/11/gradle-goodness-using-properties-for.html
