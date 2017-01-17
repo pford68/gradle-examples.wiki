@@ -18,19 +18,19 @@ However, especially in the case of plugins, Gradle is not really supposed to wor
      loadConfiguration()
  
      task printProps << {
-       println "serverName:  $config.serverName"
-       println "mail.server: $config.mail.server"
-       println "mail.port:   $config.mail.port"
+        println "serverName:  $config.serverName"
+        println "mail.server: $config.mail.server"
+        println "mail.port:   $config.mail.port"
      }
  
      def loadConfiguration() {
-       def environment = hasProperty('env') ? env : 'dev'
-       setProperty 'environment', environment
-       println "Environment is set to $environment"
+        def environment = hasProperty('env') ? env : 'dev'
+        setProperty 'environment', environment
+        println "Environment is set to $environment"
      
-       def configFile = file('config.groovy')
-       def config = new ConfigSlurper(environment).parse(configFile.toURL())
-       setProperty 'config', config
+        def configFile = file('config.groovy')
+        def config = new ConfigSlurper(environment).parse(configFile.toURL())
+        setProperty 'config', config
      }
      ```
 
