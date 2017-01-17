@@ -7,7 +7,7 @@ Gradle does not natively support profiles.  They are easy to implement:
 However, especially in the case of plugins, Gradle is not really supposed to work that way.  Instead of creating one configuration and making decisions or setting values based on profiles, you should configure plugins that do 90% of what you need, then create separate tasks for alternatives.
 
 
-## Plugins
+## Plugins and Tasks
 Plugins should be designed so that they can be configured for, say, 80% of the cases in one extension, then for the other 20% of cases, create separate tasks with different configurations.[2](#plugins-pareto)  This does not neessarily negate the need for profiles, but a cleaner way to approach the problem is to have one base plugin configuration in your Gradle file, which you override in various tasks geared toward various environments:
 
 ```gradle
@@ -43,6 +43,8 @@ task productionEast(type: DeployTask){
 }
 
 ```
+
+There may be cases, however, with 3pty plugins where the task/plugin design does not allows this.  In cases where you have one extension or one configuration, you do have to use profiles.
 
 
 ## Notes
