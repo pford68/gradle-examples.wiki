@@ -4,7 +4,7 @@
 * To set a new location, set the `$GRADLE_USER_HOME` environment variable to the new location.
 
 ## Setting A New Location
-Again, one way to set a new cache location is to assign a new pathway to $GRADLE_USER_HOME.  
+Again, one way to set a new cache location is to assign a new location (absolute path) to `$GRADLE_USER_HOME`.  
 
 ### Other ways
 
