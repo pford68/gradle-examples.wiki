@@ -41,6 +41,7 @@ As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they a
 
 
 ## Gradle Properties
+See [Configuration](configuration).
 
 
 ## References
