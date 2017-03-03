@@ -1,4 +1,4 @@
-I won't re-list them here, see [Gradle Command Line](https://docs.gradle.org/current/userguide/gradle_command_line.html) for the complete list.
+I won't re-list all of the options, properties, and variables here, see [Gradle Command Line](https://docs.gradle.org/current/userguide/gradle_command_line.html) for the complete list.
 
 ## Options
 The list of options includes optiosn for setting log levels, debug mode, system properties, dry-runs, project directories, threads, quiet/verbose, Gradle GUI, etc.
