@@ -1,6 +1,6 @@
 ## Contents
-* [Project Properties]()
-* [Gradle Properties]()
+* [Project Properties](#project-properties-vs-variables)
+* [Gradle Properties](#gradle-properties)
 
 ## Project Properties vs. Variables
 Variables are declared with the ``def`` keyword.  They are only visible in the scope in which they are declared.  
