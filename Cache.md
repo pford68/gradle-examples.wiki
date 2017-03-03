@@ -6,7 +6,7 @@
 ## Setting A New Location
 Again, one way to set a new cache location is to assign a new pathway to $GRADLE_USER_HOME.  
 
-### Other ways:
+### Other ways
 
 1. Pass the `gradle.user.home` system property to Gradle when invoking it.
     
