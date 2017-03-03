@@ -1,5 +1,14 @@
 ## Enabling Remote Debugging
-Se the `org.gradle.debug` Gradle property to true.
+Set the `org.gradle.debug` Gradle property to true.
+
+```properties
+org.gradle.debug=true
+```
+
+```bash
+gradle -Dorg.gradle.debug=true build
+```
+
 
 * When set to true, Gradle will run the build with remote debugging enabled, listening on port **5005**. 
 * Note that this is the equivalent of adding the following to the JVM command line:
