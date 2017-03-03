@@ -41,7 +41,15 @@ As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they a
 
 
 ## Gradle Properties
-See [Configuration](configuration).
+These are set in a gradle.properties file.  Gradle looks for gradle properties files in the following locations.
+The properties are applied in this order (if an option is configured in multiple locations the last one wins):
+
+* from gradle.properties in project build dir.
+* from gradle.properties in gradle user home.
+* from system properties, e.g. when `-Dsome.property` is set on the command line.
+
+### Configuration
+See [Configuration](configuration) for Gradle Configuration properties.
 
 
 ## References
@@ -51,3 +59,7 @@ See [Configuration](configuration).
   > Any method or property defined in a project build script is also visible to all the sub-projects. You can use this to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
 
 * https://discuss.gradle.org/t/deprecation-of-dynamic-properties-and-the-new-extra-properties/7745
+* [Gradle Configuration Properties](https://docs.gradle.org/current/userguide/build_environment.html#sec:gradle_configuration_properties)
+
+## Related
+* [Configuration](configuration)
