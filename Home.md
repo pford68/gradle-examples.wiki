@@ -1,6 +1,12 @@
 ## Contents
+* [Introduction](#introduction)
 * [Sample Gradle file](#sample-gradle-file)
 * [settings.gradle](#settings-file)
+
+## Introduction
+Gradle is a build tool that employs a DSL based on Groovy.  The build file is written in code, instead of relying on configuration like Maven.  These complex build operations can be scripted more easily.  For some operations, Gradle's DSL provides methods or properties.  In many cases, your file will use plain Groovy to get things done.
+
+The behavior of Gradle can be configured to a large extent, either from the command line for single run, or from  gradle.properties file within the project root, or a gradle.properties file in the `$GRADLE_USER_HOME` (which defaults to `$HOME/.gradle`).
 
 ## Sample Gradle file
 
