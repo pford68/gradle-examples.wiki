@@ -1,4 +1,8 @@
-## Properties vs. Variables
+## Contents
+* [Project Properties]()
+* [Gradle Properties]()
+
+## Project Properties vs. Variables
 Variables are declared with the ``def`` keyword.  They are only visible in the scope in which they are declared.  
 
 On the other hand, any **property** in a project build script is also visible to all the sub-projects. You can use properties to define common configurations, and to extract build logic into methods which can be reused by the sub-projects.
@@ -34,6 +38,9 @@ As of Gradle 2.10, dynamic (undeclared) properties are deprecated because they a
    ```
 
 > In this case we are trying to manually set the compile classpath when we compile our Java source. However, what we are really doing is creating a new property called 'classPath' and assigning the 'compile' configuration to it. This is going to have no effect whatsoever as the property that is used to specify the compile classpath is called “'classpath'”. This can be a tricky and time consuming problem to track down.
+
+
+## Gradle Properties
 
 
 ## References
