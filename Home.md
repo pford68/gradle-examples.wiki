@@ -136,6 +136,7 @@ include 'services', 'visualizations', 'examples', 'entanglement', 'components'
 
 ### It is a gradle file like any other.
 * Thus, it can use `apply from`.
+
    Example:
      ```gradle
      apply from: new File(settingsDir, 'gradle/remoteHttpCacheSettings.gradle')
