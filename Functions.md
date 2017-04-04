@@ -1,7 +1,7 @@
 ## Standalone Functions
 
 ```gradle
-def <function name>(params...) {
+def <function name>(<params...>) {
   // body
 }
 ```
