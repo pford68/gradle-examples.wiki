@@ -17,7 +17,7 @@ ext.<method name> = {
 Example
 ```gradle
 // In one gradle file
-ext.includeAnotherBuild(){
+ext.includeAnotherBuild = {
    ...
 }
 
