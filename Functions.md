@@ -14,7 +14,7 @@ ext.<method name> = {param1, param2, etc. ->
 }
 ```
 
-Example
+Examples
 ```gradle
 // In one gradle file
 ext.includeAnotherBuild = {
@@ -23,4 +23,16 @@ ext.includeAnotherBuild = {
 
 // In another gradle file, simply invoke the method.
 includeAnotherBuild()
+```
+
+```gradle
+task myTask {
+    ext.myMethod = { param1, param2 ->
+        // Method body here
+    }
+
+    doLast {
+        myMethod(p1, p2) // This will resolve 'myMethod' defined in task
+    }
+}
 ```
