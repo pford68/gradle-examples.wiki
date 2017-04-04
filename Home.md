@@ -128,7 +128,7 @@ cargo {
 ```
 
 ## Settings File
-Example
+### Example settings file
 ```gradle
 rootProject.name = 'aurora'
 include 'services', 'visualizations', 'examples', 'entanglement', 'components'
