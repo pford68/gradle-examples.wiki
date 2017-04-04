@@ -128,8 +128,14 @@ cargo {
 ```
 
 ## Settings File
+Example
 ```gradle
 rootProject.name = 'aurora'
 include 'services', 'visualizations', 'examples', 'entanglement', 'components'
 ```
+
+### It is a gradle file like any other.
+* Thus, it can use `apply from`.
+* It can invoke methods added to `ext`.
+
 
