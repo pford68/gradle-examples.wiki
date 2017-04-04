@@ -9,7 +9,7 @@ def <function name>(<params...>) {
 ## Project Methods
 
 ```gradle
-ext.<method name> = {
+ext.<method name> = {param1, param2 ->
   // body
 }
 ```
@@ -17,7 +17,7 @@ ext.<method name> = {
 Example
 ```gradle
 // In one gradle file
-ext.includeAnotherBuild = {params... ->
+ext.includeAnotherBuild = {
    ...
 }
 
