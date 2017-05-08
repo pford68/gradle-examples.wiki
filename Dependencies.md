@@ -72,7 +72,7 @@ dependencies {
 ```
 
 ### Extending another configuration
-When one configuration `extendsForm` another, it means that all of the dependencies that are the latter will also belong to the former.  If you create an `uber` configuration and declare that `compile` extendsFrom it, then all `uber` dependencies will be on the compile-time classpath, but not vice-versa.
+When one configuration `extendsFrom` another, it means that all of the dependencies that are the latter will also belong to the former.  If you create an `uber` configuration and declare that `compile` extendsFrom it, then all `uber` dependencies will be on the compile-time classpath, but not vice-versa.
 
 ```gradle
 configurations {
