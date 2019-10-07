@@ -15,7 +15,7 @@ In Gradle dependencies are grouped into configurations. A configuration is simpl
 ### Java Plug-In Configurations
 | Name | Extends | Used By | Description |
 | ---- | ---- | ---- | ---- |
-| implementation |compile |- |Replaces compile and does not include transitive dependencies|
+| implementation |compile |- |Replaces compile and does not include transitive dependencies.  This is the go-to replacement for compile.|
 | api |compile |- |Replaces compile and includes transitive dependencies |
 | compileClasspath |compile, api, implementation |compileJava |Compile classpath, used when compiling source.  |
 | compile |- |compileJava |(Deprecated) Compile time dependencies |
