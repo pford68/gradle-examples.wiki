@@ -15,12 +15,16 @@ In Gradle dependencies are grouped into configurations. A configuration is simpl
 ### Java Plug-In Configurations
 | Name | Extends | Used By | Description |
 | ---- | ---- | ---- | ---- |
-| implementation |- | |Replaces compile and does not include transitive dependencies|
-| api |- | |Replaces compile and includes transitive dependencies |
-| compile |- |compileJava |Compile time dependencies |
-| runtime |compile |- |	Runtime dependencies|
-| testCompile |	compile |compileTestJava |Additional dependencies for compiling tests.|
-| testRuntime |	runtime, testCompile | 	test |Additional dependencies for running tests only.|
+| implementation |compile |- |Replaces compile and does not include transitive dependencies|
+| api |compile |- |Replaces compile and includes transitive dependencies |
+| compileClasspath |compile, api, implementation |compileJava |Compile classpath, used when compiling source.  |
+| compile |- |compileJava |(Deprecated) Compile time dependencies |
+| runtime |compile |- |	(Deprecated) Runtime dependencies|
+| annotationProcessor | | | Annotation processors used during compilation. |
+| testImplementation |testCompile, implementation | |Implementation only dependencies for tests. |
+| testCompileClasspath |testCompile, testCompileOnly, testImplementation |compileTestJava |Test compile classpath, used when compiling test sources. |
+| testCompile |	compile |compileTestJava |(Deprecated) Additional dependencies for compiling tests.|
+| testRuntime |	runtime, testCompile | 	test |(Deprecated) Additional dependencies for running tests only.|
 | archives |	- |	uploadArchives | 	Artifacts (e.g. jars) produced by this project.|
 | default |	runtime | 	- |	The default configuration used by a project dependency on this project. Contains the artifacts and dependencies required by this project at runtime. |
 
