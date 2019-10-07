@@ -212,6 +212,7 @@ task install(type: Copy){
 * https://discuss.gradle.org/t/intellij-dependencies-not-appearing-with-custom-configuration/5757  (Enabling IDEA support for custom configurations)  
 * http://stackoverflow.com/questions/16700939/difference-between-compile-and-runtime-configurations-in-gradle
 * [Downloading ZIPs and TARs as Dependencies](http://stackoverflow.com/questions/23023069/gradle-download-and-unzip-file-from-url)
+* [What is the difference between implementation and compile?](https://stackoverflow.com/questions/44493378/whats-the-difference-between-implementation-and-compile-in-gradle)
 
 ## Notes
 1. <a name="def-configuration">https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.Configuration.html
